@@ -70,9 +70,21 @@ installation. Appropriate for plugins in early development or from new contribut
     "path": "plugin.wasm",
     "use_release": true
   },
+  "sha256": "<64 lowercase hex characters>",
   "allowed_hosts_hint": ["*.example.com"]
 }
 ```
+
+With `use_release: true`, deckwatch downloads
+`https://github.com/{repo}/releases/download/{ref}/{path}`, so `path` is the
+release asset's file name (for example `plugin.wasm`), not a path inside the
+repository.
+
+`sha256` is optional but strongly recommended — it is the SHA-256 of that
+release asset, written as 64 lowercase hex characters with no `sha256:` prefix
+(the output of `shasum -a 256 plugin.wasm`). deckwatch copies it into the
+plugin's settings at install time and refuses to load a downloaded binary whose
+digest doesn't match exactly.
 
 `allowed_hosts_hint` is optional but strongly recommended — it pre-fills the
 host allowlist that deckwatch shows the operator at install time.

@@ -15,6 +15,9 @@ SLUG_RE = re.compile(r"^[a-z0-9-]+$")
 REF_RE = re.compile(r"^v[0-9]+\.[0-9]+\.[0-9]+$")
 # Semver without leading v: 1.2.3
 VERSION_RE = re.compile(r"^[0-9]+\.[0-9]+\.[0-9]+$")
+# deckwatch compares the pin byte-for-byte with the lowercase hex SHA-256 of
+# the downloaded WASM, so no uppercase and no "sha256:" prefix.
+SHA256_RE = re.compile(r"[0-9a-f]{64}")
 
 REQUIRED_PLUGIN_FIELDS = [
     "name", "slug", "description", "author", "homepage",
@@ -119,8 +122,38 @@ def validate(catalog_path: str) -> list[str]:
                 if not source.get("repo"):
                     errors.append(f"{prefix}.source: 'repo' is required for type 'github'")
 
+                use_release = source.get("use_release", False)
+                if not isinstance(use_release, bool):
+                    errors.append(f"{prefix}.source: 'use_release' must be a boolean")
+
+                path = source.get("path")
+                if not isinstance(path, str) or not path.strip():
+                    errors.append(f"{prefix}.source: 'path' is required for type 'github'")
+                elif use_release is True and "/" in path:
+                    # deckwatch fetches releases/download/{ref}/{path}, and
+                    # release asset names can't contain '/'.
+                    errors.append(
+                        f"{prefix}.source: with 'use_release', 'path' must be the release "
+                        f"asset's file name, e.g. 'plugin.wasm' (got '{path}')"
+                    )
+
         elif source is not None:
             errors.append(f"{prefix}: 'source' must be an object")
+
+        # sha256 pin (optional)
+        sha256 = plugin.get("sha256")
+        if sha256 is not None and not (isinstance(sha256, str) and SHA256_RE.fullmatch(sha256)):
+            errors.append(
+                f"{prefix}: 'sha256' must be 64 lowercase hex characters with no prefix "
+                f"(got '{sha256}')"
+            )
+
+        # allowed_hosts_hint (optional) becomes the plugin's allowed_hosts list
+        hosts = plugin.get("allowed_hosts_hint")
+        if hosts is not None and not (
+            isinstance(hosts, list) and all(isinstance(h, str) and h for h in hosts)
+        ):
+            errors.append(f"{prefix}: 'allowed_hosts_hint' must be an array of non-empty strings")
 
         # Plugin page must exist
         if slug:

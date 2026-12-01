@@ -14,15 +14,22 @@ Install via the deckwatch Marketplace page, or add to your plugin settings manua
     "type": "github",
     "repo": "alexconrey/deckwatch-plugin-postgresql",
     "ref": "v0.1.0",
-    "path": "dist/plugin.wasm",
+    "path": "plugin.wasm",
     "use_release": true
-  }
+  },
+  "allowed_hosts": [],
+  "sha256": "30d8fb1cef417854275b64c81b5b6aec1ec818af3be0ec3ad3d2c9943f122370"
 }
 ```
 
+`sha256` pins the `plugin.wasm` asset of the v0.1.0 release: deckwatch checks the
+download against it and refuses to load a binary that doesn't match. The
+Marketplace install sets it for you. The plugin makes no outbound HTTP calls, so
+`allowed_hosts` stays empty.
+
 ## Usage
 
-Associate the plugin with an application, then open the **Infrastructure** tab and click **+ Add Postgresql**.
+Associate the plugin with an application, then open the **Infrastructure** tab and click **+ Add PostgreSQL Database**.
 
 ## Source
 

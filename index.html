@@ -115,7 +115,7 @@
   </header>
 
   <div class="catalog-meta">
-    1 plugin(s) &nbsp;&middot;&nbsp; updated 2026-08-12T00:00:00Z
+    7 plugin(s) &nbsp;&middot;&nbsp; updated 2026-12-01T00:00:00Z
   </div>
 
   <div class="grid">
@@ -124,23 +124,125 @@
       <div class="card-header">
         <h2><a href="https://github.com/alexconrey/deckwatch-plugin-aws">AWS</a></h2>
         <span class="badge verified">verified</span>
-        <span class="version">v0.2.4</span>
+        <span class="version">v0.8.1</span>
       </div>
-      <p class="description">Provisions IAM roles, RDS instances, and S3 buckets for Kubernetes workloads using a single unified IAM role per workload.</p>
+      <p class="description">Provisions RDS instances, S3 buckets, SQS queues and Secrets Manager secrets for Kubernetes workloads, with one IAM role and ServiceAccount (IRSA) per application. Works in commercial AWS and AWS GovCloud (US).</p>
       <div class="meta">
         <span class="author">by <a href="https://github.com/alexconrey">alexconrey</a></span>
-        <span class="tag">aws</span> <span class="tag">rds</span> <span class="tag">s3</span> <span class="tag">iam</span> <span class="tag">irsa</span>
+        <span class="tag">aws</span> <span class="tag">rds</span> <span class="tag">s3</span> <span class="tag">iam</span> <span class="tag">irsa</span> <span class="tag">govcloud</span>
       </div>
       <div class="card-footer">
         <a class="btn" href="plugins/deckwatch-plugin-aws.html">Details</a>
-        <a class="btn secondary" href="https://github.com/alexconrey/deckwatch-plugin-aws/releases/tag/v0.2.4">Release v0.2.4</a>
+        <a class="btn secondary" href="https://github.com/alexconrey/deckwatch-plugin-aws/releases/tag/v0.8.1">Release v0.8.1</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-header">
+        <h2><a href="https://github.com/alexconrey/deckwatch-plugin-redis">Redis</a></h2>
+        <span class="badge verified">verified</span>
+        <span class="version">v0.1.0</span>
+      </div>
+      <p class="description">Adds a Redis sidecar to all application deployments. Accessible via the Infrastructure tab — click '+ Add Redis Cache' to enable. Injects REDIS_URL as an environment variable.</p>
+      <div class="meta">
+        <span class="author">by <a href="https://github.com/alexconrey">alexconrey</a></span>
+        <span class="tag">redis</span> <span class="tag">cache</span> <span class="tag">sidecar</span>
+      </div>
+      <div class="card-footer">
+        <a class="btn" href="plugins/deckwatch-plugin-redis.html">Details</a>
+        <a class="btn secondary" href="https://github.com/alexconrey/deckwatch-plugin-redis/releases/tag/v0.1.0">Release v0.1.0</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-header">
+        <h2><a href="https://github.com/alexconrey/deckwatch-plugin-memcached">Memcached</a></h2>
+        <span class="badge verified">verified</span>
+        <span class="version">v0.1.0</span>
+      </div>
+      <p class="description">Adds a Memcached sidecar to all application deployments. Injects MEMCACHED_URL as an environment variable.</p>
+      <div class="meta">
+        <span class="author">by <a href="https://github.com/alexconrey">alexconrey</a></span>
+        <span class="tag">memcached</span> <span class="tag">cache</span> <span class="tag">sidecar</span>
+      </div>
+      <div class="card-footer">
+        <a class="btn" href="plugins/deckwatch-plugin-memcached.html">Details</a>
+        <a class="btn secondary" href="https://github.com/alexconrey/deckwatch-plugin-memcached/releases/tag/v0.1.0">Release v0.1.0</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-header">
+        <h2><a href="https://github.com/alexconrey/deckwatch-plugin-nginx-proxy">Nginx Proxy</a></h2>
+        <span class="badge verified">verified</span>
+        <span class="version">v0.1.0</span>
+      </div>
+      <p class="description">Adds an Nginx reverse proxy sidecar to all application deployments. Configurable port (80, 443, 8080).</p>
+      <div class="meta">
+        <span class="author">by <a href="https://github.com/alexconrey">alexconrey</a></span>
+        <span class="tag">nginx</span> <span class="tag">proxy</span> <span class="tag">sidecar</span>
+      </div>
+      <div class="card-footer">
+        <a class="btn" href="plugins/deckwatch-plugin-nginx-proxy.html">Details</a>
+        <a class="btn secondary" href="https://github.com/alexconrey/deckwatch-plugin-nginx-proxy/releases/tag/v0.1.0">Release v0.1.0</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-header">
+        <h2><a href="https://github.com/alexconrey/deckwatch-plugin-fluent-bit">Fluent Bit</a></h2>
+        <span class="badge verified">verified</span>
+        <span class="version">v0.1.0</span>
+      </div>
+      <p class="description">Adds a Fluent Bit log shipping sidecar to all application deployments. Configurable output endpoint.</p>
+      <div class="meta">
+        <span class="author">by <a href="https://github.com/alexconrey">alexconrey</a></span>
+        <span class="tag">fluent-bit</span> <span class="tag">logging</span> <span class="tag">observability</span> <span class="tag">sidecar</span>
+      </div>
+      <div class="card-footer">
+        <a class="btn" href="plugins/deckwatch-plugin-fluent-bit.html">Details</a>
+        <a class="btn secondary" href="https://github.com/alexconrey/deckwatch-plugin-fluent-bit/releases/tag/v0.1.0">Release v0.1.0</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-header">
+        <h2><a href="https://github.com/alexconrey/deckwatch-plugin-postgresql">PostgreSQL</a></h2>
+        <span class="badge verified">verified</span>
+        <span class="version">v0.1.0</span>
+      </div>
+      <p class="description">Adds a PostgreSQL sidecar to all application deployments with persistent storage. Accessible via the Infrastructure tab — click '+ Add PostgreSQL Database'. Provisions a PVC and injects PG_HOST, POSTGRES_DB, POSTGRES_USER, POSTGRES_PASSWORD, and PGDATA.</p>
+      <div class="meta">
+        <span class="author">by <a href="https://github.com/alexconrey">alexconrey</a></span>
+        <span class="tag">postgresql</span> <span class="tag">postgres</span> <span class="tag">database</span> <span class="tag">sidecar</span>
+      </div>
+      <div class="card-footer">
+        <a class="btn" href="plugins/deckwatch-plugin-postgresql.html">Details</a>
+        <a class="btn secondary" href="https://github.com/alexconrey/deckwatch-plugin-postgresql/releases/tag/v0.1.0">Release v0.1.0</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-header">
+        <h2><a href="https://github.com/alexconrey/deckwatch-plugin-example">Example</a></h2>
+        <span class="badge verified">verified</span>
+        <span class="version">v0.2.1</span>
+      </div>
+      <p class="description">Reference plugin that uses every feature of deckwatch-plugin-sdk v0.10.2, to read alongside the SDK or copy as a template (needs deckwatch 0.7.0 or later). Deployments annotated example.deckwatch.io/enabled get env vars, an agent sidecar, a ConfigMap and a ServiceAccount; its Example cache resource adds a Redis sidecar to every Deployment and CronJob in an application.</p>
+      <div class="meta">
+        <span class="author">by <a href="https://github.com/alexconrey">alexconrey</a></span>
+        <span class="tag">example</span> <span class="tag">reference</span> <span class="tag">sdk</span> <span class="tag">sidecar</span>
+      </div>
+      <div class="card-footer">
+        <a class="btn" href="plugins/deckwatch-plugin-example.html">Details</a>
+        <a class="btn secondary" href="https://github.com/alexconrey/deckwatch-plugin-example/releases/tag/v0.2.1">Release v0.2.1</a>
       </div>
     </article>
   </div>
 
   <footer>
     <span>Fetched by deckwatch from <code>https://market.deckwatch.io/catalog.json</code></span>
-    <span>Updated 2026-08-12T00:00:00Z</span>
+    <span>Updated 2026-12-01T00:00:00Z</span>
   </footer>
 </body>
 </html>
