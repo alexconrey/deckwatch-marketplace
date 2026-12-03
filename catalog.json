@@ -1,28 +1,33 @@
 {
   "version": 1,
-  "updated_at": "2026-11-25T00:00:00Z",
+  "updated_at": "2026-12-01T00:00:00Z",
   "plugins": [
     {
       "name": "AWS",
       "slug": "deckwatch-plugin-aws",
-      "description": "Provisions IAM roles, RDS instances, and S3 buckets for Kubernetes workloads using a single unified IAM role per workload.",
+      "description": "Provisions RDS instances, S3 buckets, SQS queues and Secrets Manager secrets for Kubernetes workloads, with one IAM role and ServiceAccount (IRSA) per application. Works in commercial AWS and AWS GovCloud (US).",
       "author": "alexconrey",
       "homepage": "https://github.com/alexconrey/deckwatch-plugin-aws",
       "trust_level": "verified",
       "tags": ["aws", "rds", "s3", "iam", "irsa", "govcloud"],
-      "latest_version": "0.5.0",
+      "latest_version": "0.8.1",
       "source": {
         "type": "github",
         "repo": "alexconrey/deckwatch-plugin-aws",
-        "ref": "v0.5.0",
+        "ref": "v0.8.1",
         "path": "plugin.wasm",
         "use_release": true
       },
+      "sha256": "3ae8be682fbae82bad4baf8ccf3ebf224b3f75a0991bb94b69fe1902b6e9d22a",
       "allowed_hosts_hint": [
-        "*.amazonaws.com",
+        "iam.amazonaws.com",
         "iam.us-gov.amazonaws.com",
-        "sts.us-gov-west-1.amazonaws.com",
-        "*.s3.us-gov-west-1.amazonaws.com"
+        "sts.*.amazonaws.com",
+        "rds.*.amazonaws.com",
+        "*.s3.*.amazonaws.com",
+        "sqs.*.amazonaws.com",
+        "secretsmanager.*.amazonaws.com",
+        "backup.*.amazonaws.com"
       ]
     },
     {
@@ -38,9 +43,10 @@
         "type": "github",
         "repo": "alexconrey/deckwatch-plugin-redis",
         "ref": "v0.1.0",
-        "path": "dist/plugin.wasm",
+        "path": "plugin.wasm",
         "use_release": true
       },
+      "sha256": "1fa7995865c387313b31a5e8d8e5324c39698272491228a4015a6a70d7e3ad2d",
       "allowed_hosts_hint": []
     },
     {
@@ -56,9 +62,10 @@
         "type": "github",
         "repo": "alexconrey/deckwatch-plugin-memcached",
         "ref": "v0.1.0",
-        "path": "dist/plugin.wasm",
+        "path": "plugin.wasm",
         "use_release": true
       },
+      "sha256": "b342e0cffce3e0b53796a1f0108c1d52c3cc4d04f4e28b67bcbcc5aa773c62d5",
       "allowed_hosts_hint": []
     },
     {
@@ -74,9 +81,10 @@
         "type": "github",
         "repo": "alexconrey/deckwatch-plugin-nginx-proxy",
         "ref": "v0.1.0",
-        "path": "dist/plugin.wasm",
+        "path": "plugin.wasm",
         "use_release": true
       },
+      "sha256": "cbc8ecdecb75b36dbc1689f660de10abcdfa50318192e506a589b2923064c3dd",
       "allowed_hosts_hint": []
     },
     {
@@ -92,9 +100,10 @@
         "type": "github",
         "repo": "alexconrey/deckwatch-plugin-fluent-bit",
         "ref": "v0.1.0",
-        "path": "dist/plugin.wasm",
+        "path": "plugin.wasm",
         "use_release": true
       },
+      "sha256": "898c2475a6dea0335b63feab98ad16a908c78c76c820b3c4e67b4c3ff7b29cb0",
       "allowed_hosts_hint": []
     },
     {
@@ -110,9 +119,29 @@
         "type": "github",
         "repo": "alexconrey/deckwatch-plugin-postgresql",
         "ref": "v0.1.0",
-        "path": "dist/plugin.wasm",
+        "path": "plugin.wasm",
         "use_release": true
       },
+      "sha256": "30d8fb1cef417854275b64c81b5b6aec1ec818af3be0ec3ad3d2c9943f122370",
+      "allowed_hosts_hint": []
+    },
+    {
+      "name": "Example",
+      "slug": "deckwatch-plugin-example",
+      "description": "Reference plugin that uses every feature of deckwatch-plugin-sdk v0.10.2, to read alongside the SDK or copy as a template (needs deckwatch 0.7.0 or later). Deployments annotated example.deckwatch.io/enabled get env vars, an agent sidecar, a ConfigMap and a ServiceAccount; its Example cache resource adds a Redis sidecar to every Deployment and CronJob in an application.",
+      "author": "alexconrey",
+      "homepage": "https://github.com/alexconrey/deckwatch-plugin-example",
+      "trust_level": "verified",
+      "tags": ["example", "reference", "sdk", "sidecar"],
+      "latest_version": "0.2.1",
+      "source": {
+        "type": "github",
+        "repo": "alexconrey/deckwatch-plugin-example",
+        "ref": "v0.2.1",
+        "path": "plugin.wasm",
+        "use_release": true
+      },
+      "sha256": "80510e2cb2ae8d0bded6c9cae79a5f4e8a44c63897a8143dbf41e07f4c503aa1",
       "allowed_hosts_hint": []
     }
   ]
